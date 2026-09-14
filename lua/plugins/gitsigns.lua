@@ -35,8 +35,17 @@ return {
             end,
         })
 
-        vim.keymap.set("n", "<leader>gb", function()
-                require("gitsigns").blame_line() 
-            end, { desc = "[G]it [B]lame Line" })
+        vim.keymap.set(
+            "n",
+            "<leader>gb",
+            function() require("gitsigns").blame_line() end,
+            { desc = "[G]it [B]lame Line" })
+
+        vim.keymap.set(
+            "n",
+            "<leader>hp",
+            function() require("gitsigns").preview_hunk() end,
+            { desc = "[P]review [H]unk" })
+
     end
 }

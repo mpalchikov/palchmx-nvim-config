@@ -45,9 +45,10 @@ require("settings")
 require("lazy").setup({
     require("plugins.treesitter"),
     require("plugins.virt_column"),
-    require("plugins.kanagawa"),
+    -- require("plugins.kanagawa"),
+    -- require("plugins.rose-pine"),
     -- require("plugins.no-clown-fiesta"),
-    -- require("plugins.zenbones"),
+    require("plugins.zenbones"),
     require("plugins.dadbod"),
     require("plugins.mason"),
     require("plugins.roslyn"),

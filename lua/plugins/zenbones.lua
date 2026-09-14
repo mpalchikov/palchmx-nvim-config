@@ -8,7 +8,22 @@ return {
     priority = 1000,
     -- you can set set configuration options here
     config = function()
-        vim.g.zenbones_darken_comments = 45
-        vim.cmd.colorscheme("duckbones")
+        vim.g.forestbones = {
+            -- Forestbones is currently using Neovim's dark background variant.
+            -- "stark" lowers its base background; `lightness` only applies to
+            -- the light variant and is therefore ignored here.
+            darkness = "stark",
+            lighten_comments = 45,
+            italic_comments = false,
+            italic_strings = false,
+        }
+
+        vim.g.rosebones = {
+           darkness = "stark",
+            lighten_comments = 45,
+        }
+
+        vim.cmd.colorscheme("forestbones")
+        vim.api.nvim_set_hl(0, "String", { fg = "#A9C181" })
     end
 }

@@ -23,9 +23,9 @@ vim.o.inccommand = "split"
 vim.o.scrolloff = 10
 vim.opt.fixeol = false
 vim.opt.eol = false
-
 vim.opt.termguicolors = true
-
+vim.opt.autoread = true
+vim.keymap.set('n', '<leader>ct', '<cmd>bufdo checktime<CR>', { desc = 'Reload all buffers' })
 vim.keymap.set("n", "<Space>", "<Nop>", { silent = true, remap = false })
 vim.keymap.set("n", "<ESC>", ":nohlsearch<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "-", "<CMD>Oil --float<CR>", { desc = "Open parent directory" })
@@ -41,7 +41,7 @@ vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
 
 vim.keymap.set("n", "<leader>qc", "<CMD>cclose<CR>", { desc = "Close quick pane" })
 
-vim.o.winborder = "single";
+vim.o.winborder = "single"
 
 vim.lsp.config["luals"] = {
     -- Command and arguments to start the server.
@@ -102,4 +102,15 @@ vim.lsp.config["yamlls"] = {
         },
     },
 }
+
 vim.lsp.enable("yamlls")
+
+-- Normal mode: 'd', 'c', 'x' delete to black hole register (doesn't overwrite copied text)
+vim.keymap.set({'n', 'v'}, 'd', '"_d', { desc = 'Delete without copying' })
+vim.keymap.set({'n', 'v'}, 'D', '"_D', { desc = 'Delete line without copying' })
+vim.keymap.set({'n', 'v'}, 'c', '"_c', { desc = 'Change without copying' })
+vim.keymap.set({'n', 'v'}, 'C', '"_C', { desc = 'Change line without copying' })
+vim.keymap.set({'n', 'v'}, 'x', '"_x', { desc = 'Delete char without copying' })
+
+-- Keep uppercase 'x' or a custom key for explicitly cutting/yanking if needed
+vim.keymap.set({'n', 'v'}, 'm', 'd', { desc = 'Move/Cut (stores in register)' })

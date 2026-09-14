@@ -73,7 +73,7 @@ return {
                     treesitter = true,
                 },
                 dynamic_preview_title = true,
-            },
+            }
         })
 
         require("telescope").load_extension("ui-select")
@@ -84,6 +84,7 @@ return {
         vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
         vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "Telescope LSP references" })
         vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope Diagnostics"})
+
         vim.keymap.set("n", "<leader>fu", function()
             builtin.git_status({
                 layout_strategy = "flex",
@@ -137,6 +138,7 @@ return {
                 }),
             })
         end, { desc = "Telescope git status (uncommitted files)" })
+
         vim.keymap.set("n", "<leader>ss", builtin.lsp_document_symbols, { desc = "[S]earch [S]ymbols (Document)" })
 
         vim.keymap.set(
@@ -150,8 +152,7 @@ return {
                         layout_config = { width = 0.8, height = 0.6 }
                     }))
             end,
-            { desc = "Telescope Diagnostics (current buffer)"}
-        )
+            { desc = "Telescope Diagnostics (current buffer)"})
 
         vim.keymap.set(
             "n",
@@ -175,8 +176,8 @@ return {
                     )
                 end)
             end,
-            { desc = "Telescope Hunks (current buffer)" }
-        )
+            { desc = "Telescope Hunks (current buffer)" })
 
+        vim.keymap.set('n', '<leader>?', require('telescope.builtin').keymaps, { desc = 'Search keymaps' })
     end
 }
