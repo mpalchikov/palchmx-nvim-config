@@ -15,7 +15,6 @@ return {
             darkness = "stark",
             lighten_comments = 45,
             italic_comments = false,
-            italic_strings = false,
         }
 
         vim.g.rosebones = {
@@ -23,7 +22,26 @@ return {
             lighten_comments = 45,
         }
 
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            group = vim.api.nvim_create_augroup("ForestbonesHighlights", { clear = true }),
+            pattern = "forestbones",
+            callback = function()
+                local lush = require("lush")
+                local base = require("forestbones")
+                local palette = require("forestbones.palette")[vim.o.background]
+
+                local specs = lush.parse(function()
+                    return {
+                        Boolean { base.Boolean, gui = "NONE" },
+                        Constant { base.Constant, gui = "NONE" },
+                        String { base.String, fg = palette.leaf, gui = "NONE" },
+                    }
+                end)
+
+                lush.apply(specs)
+            end,
+        })
+
         vim.cmd.colorscheme("forestbones")
-        vim.api.nvim_set_hl(0, "String", { fg = "#A9C181" })
     end
 }

@@ -6,6 +6,8 @@ return {
         local builtin = require("telescope.builtin")
         local previewers = require("telescope.previewers")
         local themes = require("telescope.themes")
+        local flex_flip_columns = 180
+        local vertical_preview_height = 0.75
 
         require("telescope").setup({
             extensions = {
@@ -15,6 +17,11 @@ return {
             },
             pickers = {
                 buffers = {
+                    layout_config = {
+                        vertical = {
+                            preview_height = 0.5,
+                        },
+                    },
                     mappings = {
                         n = {
                             ["<C-d>"] = actions.delete_buffer,
@@ -56,12 +63,12 @@ return {
                     width = 0.95,
                     height = 0.95,
                     flex = {
-                        flip_columns = 140,
+                        flip_columns = flex_flip_columns,
                     },
                     vertical = {
                         prompt_position = "bottom",
                         mirror = false,
-                        preview_height = 0.5
+                        preview_height = vertical_preview_height
                     },
                     horizontal = {
                         preview_width = 0.5
@@ -90,7 +97,7 @@ return {
                 layout_strategy = "flex",
                 layout_config = {
                     flex = {
-                        flip_columns = 140,
+                        flip_columns = flex_flip_columns,
                     },
                     horizontal = {
                         preview_width = 0.65,
