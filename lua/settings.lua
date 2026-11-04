@@ -36,12 +36,28 @@ end, { desc = "Vertical split go to definition" })
 
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition)
 vim.keymap.set("n", "<leader>gt", vim.lsp.buf.type_definition)
-vim.keymap.set("n", "<leader>fj", ":%!jq .<CR>", { desc = "Format JSON with jq" })
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
+
+vim.keymap.set("n", "<leader>fj", ":%!jq .<CR>", { desc = "Format JSON with jq" })
 
 vim.keymap.set("n", "<leader>qc", "<CMD>cclose<CR>", { desc = "Close quick pane" })
 
 vim.o.winborder = "single"
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("DisableLspFormatting", { clear = true }),
+    callback = function(event)
+        local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+        if not client then
+            return
+        end
+
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+        client.server_capabilities.documentOnTypeFormattingProvider = nil
+    end,
+})
 
 vim.lsp.config["luals"] = {
     -- Command and arguments to start the server.
@@ -97,13 +113,52 @@ vim.lsp.config["yamlls"] = {
                 enable = true,
                 url = "https://www.schemastore.org/api/json/catalog.json",
             },
-            format = { enable = true },
+            format = { enable = false },
             validate = true,
         },
     },
 }
 
 vim.lsp.enable("yamlls")
+
+vim.lsp.config["tsc"] = {
+    cmd = function(dispatchers, config)
+        local candidates = {}
+        local directory = config.root_dir or vim.fn.getcwd()
+
+        while directory do
+            table.insert(candidates, vim.fs.joinpath(directory, "node_modules", ".bin", "tsc"))
+            local parent = vim.fs.dirname(directory)
+            directory = parent ~= directory and parent or nil
+        end
+
+        table.insert(candidates, vim.fn.exepath("tsc"))
+
+        for _, executable in ipairs(candidates) do
+            if vim.fn.executable(executable) == 1 then
+                local result = vim.system({ executable, "--version" }, { text = true }):wait()
+                local version = vim.version.parse(result.stdout or "")
+
+                if result.code == 0 and version and version.major >= 7 then
+                    return vim.lsp.rpc.start(
+                        { executable, "--lsp", "--stdio" },
+                        dispatchers,
+                        { cwd = config.root_dir }
+                    )
+                end
+            end
+        end
+
+        error("TypeScript LSP requires TypeScript 7+. Run :MasonToolsInstall or install TypeScript 7 in the project.")
+    end,
+    filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+    root_markers = { { "tsconfig.json", "jsconfig.json" }, "package.json", ".git" },
+    before_init = function(_, config)
+        config.capabilities = require("blink.cmp").get_lsp_capabilities(config.capabilities)
+    end,
+}
+
+vim.lsp.enable("tsc")
 
 -- Normal mode: 'd', 'c', 'x' delete to black hole register (doesn't overwrite copied text)
 vim.keymap.set({'n', 'v'}, 'd', '"_d', { desc = 'Delete without copying' })

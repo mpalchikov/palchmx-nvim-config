@@ -13,6 +13,7 @@ return {
             -- "stark" lowers its base background; `lightness` only applies to
             -- the light variant and is therefore ignored here.
             darkness = "stark",
+            lighten_cursor_line = 10,
             lighten_comments = 45,
             italic_comments = false,
         }
@@ -39,6 +40,14 @@ return {
                 end)
 
                 lush.apply(specs)
+
+                local markdown_heading = vim.api.nvim_get_hl(0, { name = "Title", link = false })
+                markdown_heading.fg = vim.api.nvim_get_hl(0, { name = "Type", link = false }).fg
+
+                for level = 1, 6 do
+                    vim.api.nvim_set_hl(0, "@markup.heading." .. level .. ".markdown", markdown_heading)
+                    vim.api.nvim_set_hl(0, "markdownH" .. level, markdown_heading)
+                end
             end,
         })
 

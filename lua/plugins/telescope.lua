@@ -93,7 +93,20 @@ return {
         vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope Diagnostics"})
 
         vim.keymap.set("n", "<leader>fu", function()
+            local result = vim.system(
+                { "git", "rev-parse", "--show-toplevel" },
+                { cwd = vim.fn.getcwd(), text = true }
+            ):wait()
+
+            if result.code ~= 0 then
+                vim.notify("Cannot find the Git root for the current directory.", vim.log.levels.WARN)
+                return
+            end
+
+            local git_root = result.stdout:gsub("\n$", "")
+
             builtin.git_status({
+                cwd = git_root,
                 layout_strategy = "flex",
                 layout_config = {
                     flex = {
@@ -107,11 +120,8 @@ return {
                     },
                 },
                 previewer = previewers.new_termopen_previewer({
-                    title = "Git File Diff Preview (difft)",
-                    env = vim.tbl_extend("force", vim.fn.environ(), {
-                        DFT_DISPLAY = "inline",
-                        DFT_COLOR = "always",
-                    }),
+                    cwd = git_root,
+                    title = "Git File Diff Preview (delta)",
                     get_command = function(entry)
                         if not entry or not entry.value or entry.value == "" then
                             return nil
@@ -121,8 +131,9 @@ return {
                             return {
                                 "git",
                                 "-c",
-                                "diff.external=difft",
-                                "--no-pager",
+                                "color.ui=always",
+                                "-c",
+                                "core.pager=delta --dark --paging=never",
                                 "diff",
                                 "--no-index",
                                 "--",
@@ -134,8 +145,9 @@ return {
                         return {
                             "git",
                             "-c",
-                            "diff.external=difft",
-                            "--no-pager",
+                            "color.ui=always",
+                            "-c",
+                            "core.pager=delta --dark --paging=never",
                             "diff",
                             "HEAD",
                             "--",

@@ -6,7 +6,24 @@ return {
         local treesitter = require("nvim-treesitter")
 
         treesitter.setup({})
-        treesitter.install({ "c_sharp", "markdown", "lua", "vim", "json", "yaml", "proto", "razor", "http", "bash", "dockerfile", "xml", "typescript", "tsx" })
+
+        treesitter.install({
+            "c_sharp",
+            "markdown",
+            "lua",
+            "vim",
+            "json",
+            "yaml",
+            "proto",
+            "razor",
+            "http",
+            "bash",
+            "dockerfile",
+            "xml",
+            "javascript",
+            "typescript",
+            "tsx",
+        })
 
         vim.api.nvim_create_autocmd("FileType", {
             callback = function(ev)
