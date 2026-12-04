@@ -20,6 +20,8 @@ return {
             "bash",
             "dockerfile",
             "xml",
+            "python",
+            "html",
             "javascript",
             "typescript",
             "tsx",

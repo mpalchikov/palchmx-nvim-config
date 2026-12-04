@@ -105,6 +105,12 @@ return {
 
             local git_root = result.stdout:gsub("\n$", "")
 
+            local delta_pager = table.concat({
+                "delta --dark --paging=never --true-color=always",
+                "--syntax-theme='Visual Studio Dark+'",
+                "--file-style='#61afef'",
+            }, " ")
+
             builtin.git_status({
                 cwd = git_root,
                 layout_strategy = "flex",
@@ -122,10 +128,19 @@ return {
                 previewer = previewers.new_termopen_previewer({
                     cwd = git_root,
                     title = "Git File Diff Preview (delta)",
-                    get_command = function(entry)
+                    get_command = function(entry, status)
                         if not entry or not entry.value or entry.value == "" then
                             return nil
                         end
+
+                        vim.api.nvim_set_hl(0, "DeltaPreviewNormal", { fg = "#d4d4d4", bg = "#1e1e1e" })
+
+                        vim.api.nvim_win_call(status.layout.preview.winid, function()
+                            vim.opt_local.winhighlight:append({
+                                Normal = "DeltaPreviewNormal",
+                                NormalNC = "DeltaPreviewNormal",
+                            })
+                        end)
 
                         if entry.status == "??" or entry.status == "A " then
                             return {
@@ -133,7 +148,7 @@ return {
                                 "-c",
                                 "color.ui=always",
                                 "-c",
-                                "core.pager=delta --dark --paging=never",
+                                "core.pager=" .. delta_pager,
                                 "diff",
                                 "--no-index",
                                 "--",
@@ -147,7 +162,7 @@ return {
                             "-c",
                             "color.ui=always",
                             "-c",
-                            "core.pager=delta --dark --paging=never",
+                            "core.pager=" .. delta_pager,
                             "diff",
                             "HEAD",
                             "--",
