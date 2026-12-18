@@ -61,6 +61,7 @@ require("lazy").setup({
     require("plugins.quicker"),
     require("plugins.mini_indentscope"),
     require("plugins.mini_move"),
+    require("plugins.mini_notify"),
     require("plugins.mini_splitjoin"),
     require("plugins.mini_cursorword"),
     require("plugins.treesitter_context"),

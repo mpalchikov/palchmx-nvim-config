@@ -7,7 +7,35 @@ return {
         local previewers = require("telescope.previewers")
         local themes = require("telescope.themes")
         local flex_flip_columns = 180
-        local vertical_preview_height = 0.75
+        local compact_preview_height = 0.5
+
+        local symbol_colors = {
+            Class = { dark = "#e5c07b", light = "#78520c" },
+            Constant = { dark = "#e5a678", light = "#8e4519" },
+            Field = { dark = "#e5a5bd", light = "#8d3560" },
+            Function = { dark = "#83d3d6", light = "#146569" },
+            Method = { dark = "#8ab4f8", light = "#265a9f" },
+            Property = { dark = "#a3d494", light = "#386735" },
+            Struct = { dark = "#c2a3ed", light = "#654293" },
+            Variable = { dark = "#c2c9d6", light = "#4e586b" },
+        }
+
+        local symbol_highlights = {}
+
+        local function set_symbol_highlights()
+            for kind, colors in pairs(symbol_colors) do
+                local group = "TelescopeDocumentSymbol" .. kind
+                symbol_highlights[kind] = group
+                vim.api.nvim_set_hl(0, group, { fg = colors[vim.o.background] })
+            end
+        end
+
+        set_symbol_highlights()
+
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            group = vim.api.nvim_create_augroup("TelescopeDocumentSymbolHighlights", { clear = true }),
+            callback = set_symbol_highlights,
+        })
 
         require("telescope").setup({
             extensions = {
@@ -19,7 +47,7 @@ return {
                 buffers = {
                     layout_config = {
                         vertical = {
-                            preview_height = 0.5,
+                            preview_height = compact_preview_height,
                         },
                     },
                     mappings = {
@@ -30,6 +58,9 @@ return {
                 },
                 live_grep = {
                     layout_config = {
+                        vertical = {
+                            preview_height = compact_preview_height,
+                        },
                         horizontal = {
                             preview_width = 0.5,
                         },
@@ -37,13 +68,23 @@ return {
                 },
                 find_files = {
                     layout_config = {
+                        vertical = {
+                            preview_height = compact_preview_height,
+                        },
                         horizontal = {
                             preview_width = 0.7,
                         },
                     }
                 },
                 lsp_document_symbols = {
-                    symbol_width = 100,
+                    sorting_strategy = "ascending",
+                    symbol_width = 80,
+                    symbol_highlights = symbol_highlights,
+                    layout_config = {
+                        vertical = {
+                            preview_height = compact_preview_height,
+                        },
+                    },
                 },
                 lsp_references = {
                     layout_strategy = "flex",
@@ -68,7 +109,7 @@ return {
                     vertical = {
                         prompt_position = "bottom",
                         mirror = false,
-                        preview_height = vertical_preview_height
+                        preview_height = 0.75
                     },
                     horizontal = {
                         preview_width = 0.5
