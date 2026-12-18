@@ -13,6 +13,7 @@ return {
                 vim.api.nvim_set_hl(0, "MatchParen", { fg = "#000000", bg = "#ffa857" })
                 vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#ffff57" })
                 vim.api.nvim_set_hl(0, "@property.json", { link = "@tag" })
+                vim.api.nvim_set_hl(0, "@property.yaml", { link = "@tag" })
 
                 local type_groups = {
                     "@type.c_sharp",

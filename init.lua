@@ -48,8 +48,9 @@ require("lazy").setup({
     -- require("plugins.kanagawa"),
     -- require("plugins.rose-pine"),
     -- require("plugins.no-clown-fiesta"),
-    -- require("plugins.zenbones"),
-    require("plugins.modern-borland"),
+    require("plugins.zenbones"),
+    -- require("plugins.modern-borland"),
+    -- require("plugins.nord"),
     require("plugins.mason"),
     require("plugins.roslyn"),
     require("plugins.telescope"),
@@ -63,6 +64,7 @@ require("lazy").setup({
     require("plugins.mini_splitjoin"),
     require("plugins.mini_cursorword"),
     require("plugins.treesitter_context"),
+    require("plugins.pi")
 })
 
 -- vim.cmd[[colorscheme no-clown-fiesta]]

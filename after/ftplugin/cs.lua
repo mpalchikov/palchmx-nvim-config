@@ -27,8 +27,11 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
                 local start_row, _, end_row = node:range()
                 first_line = first_line or start_row + 1
                 last_line = end_row + 1
-            elseif kind ~= "comment" and (kind ~= "extern_alias_directive" or first_line) then
-                break
+            else
+                local is_header = kind == "extern_alias_directive" or kind == "preproc_nullable"
+                if kind ~= "comment" and (first_line or not is_header) then
+                    break
+                end
             end
         end
 
