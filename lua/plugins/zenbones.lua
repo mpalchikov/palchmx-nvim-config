@@ -41,6 +41,10 @@ return {
 
                 lush.apply(specs)
 
+                local markdown_bold = { fg = palette.wood.hex, bold = true }
+                vim.api.nvim_set_hl(0, "@markup.strong.markdown_inline", markdown_bold)
+                vim.api.nvim_set_hl(0, "markdownBold", markdown_bold)
+
                 local markdown_heading = vim.api.nvim_get_hl(0, { name = "Title", link = false })
                 markdown_heading.fg = vim.api.nvim_get_hl(0, { name = "Type", link = false }).fg
 
